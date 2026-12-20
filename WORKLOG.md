@@ -1,30 +1,32 @@
-# SUMMARY
+# SUMMARY (updated 21 Dec 2026, fix-up round)
 
 **Live portfolio:** https://gg20112004.github.io
 
-**Repos (all public):**
+**Repos (all public now):**
 - 40 Ghosts: https://github.com/GG20112004/40-ghosts
-- Flappy Bird Remake: https://github.com/GG20112004/flappy-bird-remake (the game is also playable at https://gg20112004.github.io/play/flappy-bird/)
+- Flappy Bird Remake: https://github.com/GG20112004/flappy-bird-remake (playable at https://gg20112004.github.io/play/flappy-bird/)
 - Stylised Sword: https://github.com/GG20112004/stylised-sword
-- RoadWatch (unchanged, private): https://github.com/GG20112004/RoadWatch-final
+- RoadWatch: https://github.com/GG20112004/RoadWatch-final
 - Portfolio site: https://github.com/GG20112004/GG20112004.github.io
 
-**Skipped and why:**
-- **RoadWatch README not replaced.** The downloaded one is an unfilled template, and it names MediaPipe/LSTM, which isn't your stack. The README already in the repo is detailed and correct.
-- **Sword .blend not pushed.** It has the course's rock models, textures and reference image packed inside, and those aren't yours to share. The repo has the README and your renders only.
-- **Some 40 Ghosts files not pushed:** Epic's audio code, Pixabay sounds, Megascans cliff collision meshes (also too big), the main level, and anything inside Epic/Fab content.
-- **Flappy Bird sound effects (Pixabay)** are not in the repo. They are still inside the playable web build.
-- **RoadWatch "View code" button is hidden** because the repo is private. Visitors would get a 404.
+**What changed in the fix-up round:**
+- **RoadWatch:** scanned for secrets and found none to rotate (details below). README.md replaced word for word with your accurate one, which had no placeholders. The "View code" button on the site is now visible and opens.
+- **Sounds:** flappy-bird-remake now has `CartoonJump.mp3` and `AlexaCollect.mp3` (+ .meta). 40-ghosts now has `SFX_Scream` (Pixabay) and `SFX_GhostBreathLoop` (made for the project). Both repos have a CREDITS.md.
+- **Sword:** pushed your original `sword13.blend` (unchanged, 11.7 MB) plus the 4 textures and the HDRI it links to, at the same paths, so it opens complete. CREDITS.md names the course as the source of the rocks, textures, HDRI and reference image.
+- **Sword wording:** the site and README now say "Recreated a stylised sword in Blender, inspired by other artists' designs". The README also has the line "This is a practice recreation inspired by other artists' work, not an original design."
+- **README placeholders:** deleted the `ADD_YOUTUBE_LINK_HERE` lines (40-ghosts, flappy-bird-remake). `ADD_RENDER_IMAGE_HERE` now points to `renders/sword-render.png` in the sword repo.
 
-**Final check (done on the live site):** all 4 videos play, all 19 screenshots load, the lightbox works, every visible "View code" link opens, and "Play in browser" loads the game. Checked at desktop and phone width.
+**Still left out, and why:**
+- **40 Ghosts wind, footstep and gunshot sounds:** your notes show these are copies of Epic's Electric Dreams and First Person template sounds, not Pixabay or your own. Epic content stays out, so they aren't pushed.
+- **Other Epic, Electric Dreams and Megascans content** (environment, main level, cliff meshes) is still out of 40-ghosts, as you asked.
+
+**Final check (live site, after this round):** see "Fix-up round: live check" below.
 
 **Things you need to do yourself:**
-1. **Fill in the README placeholders.** Replace `ADD_YOUTUBE_LINK_HERE` (40 Ghosts, Flappy Bird) and `ADD_RENDER_IMAGE_HERE` (Sword) with real links. You can edit them right on GitHub (open README.md, then click the pencil icon).
-2. **RoadWatch:** to show its "View code" button, first make RoadWatch-final public (on GitHub, go to Settings, then Danger Zone, then Change visibility). Then in this repo's `index.html`, find the RoadWatch "View code" line and delete the word `hidden`. If you want the new README there too, finish the template first, then upload it.
-3. **Optional:** you can log the GitHub CLI in properly by running `gh auth login` once. For this job I used your saved Git login.
-4. **Optional:** you can delete the working folder `C:\Users\Shree Gowri\Documents\PortfolioBuild` (about 2 GB, mostly a copy of the Unity project). Everything in it is already on GitHub.
-5. **Note:** the bullet "0.93 F1 on fight detection" on the site comes from your notes. The RoadWatch README says no detector meets the ≥90% precision, recall *and* F1 target. Both can be true, but make sure you can explain it in an interview.
-
+1. **Nothing to rotate for RoadWatch.** No real secrets were found.
+2. **Check the Pixabay author names in the two CREDITS.md files.** I read them from Pixabay's download file names (`dragon-studio-...`, `alexis_gaming_cam-...`). If you want the exact display names, look up the sound IDs 401725, 463196 and 367087 on pixabay.com.
+3. **Optional: add the course's real name and creator to `stylised-sword/CREDITS.md`.** The download files don't name them, so I described the course by its download packs. Your report PDF may have it.
+4. **Optional:** delete `C:\Users\Shree Gowri\Documents\PortfolioBuild` (about 2 GB of working copies; everything is on GitHub).
 
 ---
 
@@ -87,3 +89,36 @@ Left out, and why:
 - Desktop: 4/4 videos load metadata (79s, 61s, 83s, 20s), 4/4 posters return 200, 19/19 screenshots load, the lightbox opens and closes.
 - Logged-out check: 40-ghosts, flappy-bird-remake and stylised-sword return 200. RoadWatch-final returns 404 (private), so its button stays hidden.
 - Mobile (375px): no horizontal scroll, gallery in 2 columns, the game page loads full-screen. The game is made for landscape, so it's easiest to play with the phone turned sideways.
+
+
+---
+
+# Fix-up round (21 Dec 2026)
+
+## 1. RoadWatch (now public)
+- Logged out, https://github.com/GG20112004/RoadWatch-final now returns 200.
+- **Secret scan** of the current files and the full history (2 commits, 791 files). Checked for: `.env`, key and cert files, credential/secret files, private keys, GitHub/OpenAI/AWS/Google/Slack tokens, `user:pass@` URLs, 64-hex blockchain private keys, tracked user databases, and password literals.
+  - **Nothing real found.** The only hits were test fixtures with fake values: `tests/test_mfa.py` uses `JBSWY3DPEHPK3PXP` (the standard public example TOTP secret), and the tests use `rtsp://user:secret@cam`-style URLs. No users file or database is tracked. `.streamlit/config.toml` is only theme settings. `hardhat.config.ts` has no accounts or keys.
+  - No removal commit was needed.
+- README.md replaced with `Downloads\README_roadwatch accurate.md`, word for word. No placeholders. That was the only file changed (commit 433da8a).
+- Site: removed `hidden` from the RoadWatch "View code" button. Also added the code link to the site README.
+
+## 2. Sounds
+- flappy-bird-remake: added `Assets/Audio/CartoonJump.mp3`, `AlexaCollect.mp3` and their `.meta` files. They are byte-identical to the Pixabay downloads in `SFX_Import/`. Removed my earlier `Assets/Audio/README.txt`. Added CREDITS.md.
+- 40-ghosts: added `Content/Audio/SFX_Scream.uasset` (Pixabay, DRAGON-STUDIO, `dragon-studio-scary-scream-401725.mp3`) and `Content/HoldTheCastle/Audio/SFX_GhostBreathLoop.uasset` (generated for the project). Added CREDITS.md.
+- Not added: `SFX_Wind`, `SFX_Footstep`, `SFX_Gunshot`. The project's own WORK_LOG says they're duplicates of Electric Dreams `fx_amb_quad_global_lp`, `fx_Physics_Boulder_Impact_03` and the template `FirstPersonTemplateWeaponFire02`, which makes them Epic content (point 6).
+- All files are well under 95 MB (the largest is 0.7 MB).
+
+## 3. Sword .blend
+- Looked in `Downloads\swordInTheStone4_downloadFiles_part2.zip`, `..._part3` (folder and zip), and the course downloads inside `Blender stuffs\SwordInTheStone\downloads`.
+  - The only text files are "READ ME IF YOUR SWORD REFERENCE LOOKS PINK.txt" (a Blender version tip) and `Lazy Nodes/READ ME FIRST.txt` ("This toolkit is meant to be educational purposes only.").
+  - The Lazy Nodes line covers only the Lazy Nodes toolkit, and `sword13.blend` contains none of its node groups (checked in Blender).
+  - No license or terms covering the rocks, textures, HDRI or reference image were found, so under your rule ("not mentioned" means push), the full file went up.
+- Pushed `sword13.blend`, a byte-identical copy of your original. Your original was not opened for editing. The packed rocks, rock textures and reference image are inside it. The 4 linked textures and the HDRI are at the same relative paths, and Blender confirmed all 5 resolve in the repo copy.
+- Added CREDITS.md and a `.gitignore` for `*.blend1`.
+
+## 4–5. Wording and placeholders
+- index.html sword bullet 1 is now "Recreated a stylised sword in Blender, inspired by other artists' designs".
+- stylised-sword README: the same bullet replaced "Modelling the sword and the stone base", and I added the practice-recreation line under the intro. `ADD_RENDER_IMAGE_HERE` became `renders/sword-render.png`.
+- 40-ghosts and flappy-bird-remake: deleted the `[Gameplay video](ADD_YOUTUBE_LINK_HERE)` line only.
+- RoadWatch and portfolio READMEs had no placeholders.
