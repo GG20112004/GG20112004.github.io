@@ -40,6 +40,21 @@
   - `PortfolioBuild\fbsrc` (2 GB, the Unity copy)
   - In your Unreal project, `Saved\StagedBuilds` (3.7 GB) and `Saved\Cooked` (0.6 GB). Both are packaging leftovers that Unreal rebuilds when needed.
 
+**Round 4: game test passed. OneDrive upload did NOT happen:**
+- **Test passed.** The packaged game ran windowed at 1280×720 and was still running after 60 seconds (3.8 GB of memory). It loaded the castle level, ghosts attacked, and the HUD showed "DEFEAT... The ghosts took you." at 49 s. Screenshot: `40-ghosts-build-test.png` (next to this file). Then it closed normally.
+- **Copied** `40-Ghosts-Windows.zip` to `C:\Users\Shree Gowri\OneDrive\40 Ghosts\`. Sizes match (3,785,172,471 bytes).
+- **It never uploaded.** I watched it for the full 60 minutes and it stayed "waiting to upload" the whole time.
+  - OneDrive isn't uploading anything at all. Files edited on 18 and 20 Dec (your .uproject, sword13.blend) are also still waiting. Its diagnostics log was last updated on 5 Dec.
+  - The likely reason is that your OneDrive storage is full: the 47 GB Unreal project lives inside your OneDrive folder, and the free plan is 5 GB. I couldn't confirm this from the PC.
+- **So, following your steps:** no share link, no download button, and the original zip was **not** deleted.
+
+**What you need to do (Round 4):**
+1. **Open OneDrive** (the cloud icon by the clock) and see what it says, for example "storage full" or "paused".
+   - If storage is full, the simplest fix is to stop syncing the big Unreal project (OneDrive → Settings → Account → Choose folders) or move it out of OneDrive. Note: that folder is your real project, so do this yourself, carefully.
+2. **Once `40 Ghosts\40-Ghosts-Windows.zip` shows a green tick:** right-click it → Share → set "Anyone with the link can view" → Copy link. Send me the link and I'll add the "Download for Windows (3.8 GB)" button.
+3. **After it has a green tick,** you can delete `Documents\PortfolioBuild\40-Ghosts-Windows.zip` to free 3.8 GB.
+   - Right now there are two copies taking 7.6 GB, and C: is about 95% full. If you'd rather not use OneDrive for it, delete the copy in `OneDrive\40 Ghosts` instead.
+
 ---
 
 # Work log (21 Dec 2026)
@@ -168,3 +183,32 @@ Left out, and why:
   - That's over 2 GB, so per your instruction: **no Release, no upload, no button**. The site is unchanged.
   - Almost all the size is `ElectricDreamsEnv-Windows.ucas` (3.71 GB), which is already compressed.
 - **Not done:** I didn't launch the packaged game. Your README mentions GPU crashes, it would open full-screen on an unattended PC, and with no release it wasn't needed.
+
+
+---
+
+# Round 4: test the build, upload to OneDrive (21 Dec 2026)
+
+## Step 9: game test (PASSED)
+- Ran `40GhostsBuild\Windows\ElectricDreamsSample.exe -windowed -ResX=1280 -ResY=720` at 02:06:39.
+- At 02:07:39 (60 s later) both processes were alive: the launcher (PID 15688) and `ElectricDreamsSample-Win64-Shipping` (PID 31868, window "ElectricDreamsEnv", 3,808 MB). No crash.
+- Screenshot of its window, taken with the Windows PrintWindow call: `40-ghosts-build-test.png`.
+  - It shows the castle level at night, a ghost, the player's gun, and the end screen: "DEFEAT... The ghosts took you. Ghosts banished: 0, Time: 49 s".
+  - So the title → level change, enemy AI, damage, HUD and lose condition all work in the packaged build.
+  - The black area at the right and bottom is the capture canvas (display scaling), not part of the game.
+- Closed it with a normal window close. Both processes exited, so no force-kill was needed.
+
+## Step 10: OneDrive (did NOT complete)
+- The zip was at `Documents\PortfolioBuild\40-Ghosts-Windows.zip`, not inside `40GhostsBuild\` as the instructions said. Same file.
+- Created `C:\Users\Shree Gowri\OneDrive\40 Ghosts\` and copied the zip in. Sizes match: 3,785,172,471 = 3,785,172,471.
+- Watched its sync state (Windows `System.StorageProviderState`) every minute from 02:08 to 03:08 (60 minutes). It was **4 = "pending upload" the whole time** (log: `PortfolioBuild\sync.log`).
+- Why, as far as I could tell:
+  - OneDrive.exe was running but idle (0 CPU, 0 MB/s upload).
+  - Files changed on 18 Dec and 20 Dec in your OneDrive (`ElectricDreamsEnv.uproject`, `WORK_LOG.md`, `sword13.blend`) are also stuck at "pending upload".
+  - `SyncDiagnostics.log` was last written on 5 Dec. OneDrive's detailed logs are encoded, so I couldn't read the exact reason.
+  - The most likely cause is that cloud storage is full. I could not confirm it.
+- **Share link:** the built-in browser isn't signed in to OneDrive, and I can't sign in for you. So: **Gowri needs to right-click the file → Share → copy link** (once it has finished uploading).
+- **No "Download for Windows" button was added**, because there's no link. The site is unchanged except for this log and the test screenshot.
+
+## Step 11: disk space (SKIPPED)
+- Not done, because the OneDrive copy never finished uploading. Both copies of the zip still exist. Nothing was deleted.
