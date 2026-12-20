@@ -55,6 +55,14 @@
 3. **After it has a green tick,** you can delete `Documents\PortfolioBuild\40-Ghosts-Windows.zip` to free 3.8 GB.
    - Right now there are two copies taking 7.6 GB, and C: is about 95% full. If you'd rather not use OneDrive for it, delete the copy in `OneDrive\40 Ghosts` instead.
 
+**Round 5: 40 Ghosts download is live (Google Drive):**
+- The 40 Ghosts card now has a **"Download for Windows (3.5 GB)"** button next to "View code". It links to your Google Drive file and opens in a new tab. Under it is the note "Windows only · unzip, then run ElectricDreamsSample.exe".
+- The 40-ghosts README has the same link and note under a new "Play it" heading.
+- I checked it on the live site: the button shows, and the link opens "40-Ghosts-Windows.zip - Google Drive" with a Download button. The browser I used isn't signed in to Google, so the file really is public.
+- I deleted the stuck OneDrive copy (`OneDrive\40 Ghosts\40-Ghosts-Windows.zip`). The empty `40 Ghosts` folder is still there.
+- I kept `Documents\PortfolioBuild\40-Ghosts-Windows.zip`, as you asked.
+- This replaces the Round 4 OneDrive to-do items 2 and 3. Item 1 still stands: your OneDrive isn't syncing at all, so check it.
+
 ---
 
 # Work log (21 Dec 2026)
@@ -212,3 +220,21 @@ Left out, and why:
 
 ## Step 11: disk space (SKIPPED)
 - Not done, because the OneDrive copy never finished uploading. Both copies of the zip still exist. Nothing was deleted.
+
+
+---
+
+# Round 5: Google Drive download button (21 Dec 2026)
+
+- Link: https://drive.google.com/file/d/1Bu8H7T4OSZ7LkrLCtYxAi3PB6K73H9Jc/view?usp=sharing
+  - A logged-out request returned 200 with no sign-in redirect.
+- **index.html:** in the 40 Ghosts card's actions, added `<a class="btn primary" ... target="_blank" rel="noopener">Download for Windows (3.5 GB)</a>` before "View code". Under the buttons I added `<p class="note">Windows only · unzip, then run ElectricDreamsSample.exe</p>`.
+- **style.css:** added a small muted `.note` style.
+- **40-ghosts README:** added a `## Play it` section after the intro, with the link and the same note.
+- Pushed both repos, and Pages built commit 649b4c5.
+- **Live check:**
+  - The button is visible, the href is correct, and it has `target=_blank` and `rel=noopener`. The note shows. The page now has 6 buttons.
+  - Clicking it opened "40-Ghosts-Windows.zip - Google Drive", which reads "This file is too large to preview" with a Download button. That is the normal Drive page for a 3.5 GB file, seen by a visitor who isn't signed in.
+- **Deleted** `C:\Users\Shree Gowri\OneDrive\40 Ghosts\40-Ghosts-Windows.zip` (3,785,172,471 bytes; it never uploaded). The folder is left empty.
+  - **Kept** `Documents\PortfolioBuild\40-Ghosts-Windows.zip`.
+  - C: has 53.6 GB free.
