@@ -1,4 +1,30 @@
-<!--SUMMARY-->
+# SUMMARY
+
+**Live portfolio:** https://gg20112004.github.io
+
+**Repos (all public):**
+- 40 Ghosts: https://github.com/GG20112004/40-ghosts
+- Flappy Bird Remake: https://github.com/GG20112004/flappy-bird-remake (the game is also playable at https://gg20112004.github.io/play/flappy-bird/)
+- Stylised Sword: https://github.com/GG20112004/stylised-sword
+- RoadWatch (unchanged, private): https://github.com/GG20112004/RoadWatch-final
+- Portfolio site: https://github.com/GG20112004/GG20112004.github.io
+
+**Skipped and why:**
+- **RoadWatch README not replaced.** The downloaded one is an unfilled template, and it names MediaPipe/LSTM, which isn't your stack. The README already in the repo is detailed and correct.
+- **Sword .blend not pushed.** It has the course's rock models, textures and reference image packed inside, and those aren't yours to share. The repo has the README and your renders only.
+- **Some 40 Ghosts files not pushed:** Epic's audio code, Pixabay sounds, Megascans cliff collision meshes (also too big), the main level, and anything inside Epic/Fab content.
+- **Flappy Bird sound effects (Pixabay)** are not in the repo. They are still inside the playable web build.
+- **RoadWatch "View code" button is hidden** because the repo is private. Visitors would get a 404.
+
+**Final check (done on the live site):** all 4 videos play, all 19 screenshots load, the lightbox works, every visible "View code" link opens, and "Play in browser" loads the game. Checked at desktop and phone width.
+
+**Things you need to do yourself:**
+1. **Fill in the README placeholders.** Replace `ADD_YOUTUBE_LINK_HERE` (40 Ghosts, Flappy Bird) and `ADD_RENDER_IMAGE_HERE` (Sword) with real links. You can edit them right on GitHub (open README.md, then click the pencil icon).
+2. **RoadWatch:** to show its "View code" button, first make RoadWatch-final public (on GitHub, go to Settings, then Danger Zone, then Change visibility). Then in this repo's `index.html`, find the RoadWatch "View code" line and delete the word `hidden`. If you want the new README there too, finish the template first, then upload it.
+3. **Optional:** you can log the GitHub CLI in properly by running `gh auth login` once. For this job I used your saved Git login.
+4. **Optional:** you can delete the working folder `C:\Users\Shree Gowri\Documents\PortfolioBuild` (about 2 GB, mostly a copy of the Unity project). Everything in it is already on GitHub.
+5. **Note:** the bullet "0.93 F1 on fight detection" on the site comes from your notes. The RoadWatch README says no detector meets the ≥90% precision, recall *and* F1 target. Both can be true, but make sure you can explain it in an interview.
+
 
 ---
 
@@ -55,4 +81,9 @@ Left out, and why:
 - Sword main image: you sent this image mid-task. It's used as the sword video poster and the first gallery image (`assets/sword/sword-main.webp`). It was already WebP, so I copied it as-is. It replaces the older, smaller `sword-final-render` screenshot.
 - RoadWatch "View code" button is hidden, because the repo is private (a dead link for visitors). See "To do" in the summary.
 - About section: added years you gave mid-task: Head Designer 2025–2026, Marketing Head AR/VR Hub 2024–2026.
-<!--PAGES-->
+- Pushed to GG20112004.github.io. Pages was already turned on automatically from main, root (`.nojekyll` added), and the build status is "built".
+
+## Part 4: Live check
+- Desktop: 4/4 videos load metadata (79s, 61s, 83s, 20s), 4/4 posters return 200, 19/19 screenshots load, the lightbox opens and closes.
+- Logged-out check: 40-ghosts, flappy-bird-remake and stylised-sword return 200. RoadWatch-final returns 404 (private), so its button stays hidden.
+- Mobile (375px): no horizontal scroll, gallery in 2 columns, the game page loads full-screen. The game is made for landscape, so it's easiest to play with the phone turned sideways.
