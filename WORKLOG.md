@@ -20,7 +20,7 @@
 - **40 Ghosts wind, footstep and gunshot sounds:** your notes show these are copies of Epic's Electric Dreams and First Person template sounds, not Pixabay or your own. Epic content stays out, so they aren't pushed.
 - **Other Epic, Electric Dreams and Megascans content** (environment, main level, cliff meshes) is still out of 40-ghosts, as you asked.
 
-**Final check (live site, after this round):** see "Fix-up round: live check" below.
+**Final check (live site, after this round):** every button, video and screenshot works on desktop and phone width, and every repo link opens logged out. Details are in "Fix-up round: live check" below.
 
 **Things you need to do yourself:**
 1. **Nothing to rotate for RoadWatch.** No real secrets were found.
@@ -122,3 +122,9 @@ Left out, and why:
 - stylised-sword README: the same bullet replaced "Modelling the sword and the stone base", and I added the practice-recreation line under the intro. `ADD_RENDER_IMAGE_HERE` became `renders/sword-render.png`.
 - 40-ghosts and flappy-bird-remake: deleted the `[Gameplay video](ADD_YOUTUBE_LINK_HERE)` line only.
 - RoadWatch and portfolio READMEs had no placeholders.
+
+## Fix-up round: live check (after Pages rebuilt commit 81d9a63)
+- Desktop: all 5 buttons visible (4 × View code + Play in browser). 4/4 videos load (79s, 61s, 83s, 20s), 4/4 posters return 200, 19/19 screenshots load. The sword bullet and the About years show correctly.
+- Logged out, all return 200: 40-ghosts, flappy-bird-remake, RoadWatch-final, stylised-sword, the game page and its .wasm/.data, the sword render, and all three CREDITS.md files.
+- The RoadWatch-final README on GitHub is byte-identical to `README_roadwatch accurate.md`.
+- Mobile (375px): no horizontal scroll, all 5 buttons visible, all 4 videos load.
