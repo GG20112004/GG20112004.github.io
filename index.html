@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shree Gowri RK — Game Developer | 3D Artist</title>
+  <meta name="description" content="Portfolio of Shree Gowri RK: game developer and 3D artist working in Unreal Engine 5, Unity and Blender.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <h1>Shree Gowri RK</h1>
+      <p class="tagline">Game Developer <span aria-hidden="true">|</span> 3D Artist</p>
+      <nav class="links" aria-label="Contact">
+        <a href="https://github.com/GG20112004" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/shree-gowri-kademani-977663381" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="mailto:shreegowrirk@gmail.com">shreegowrirk@gmail.com</a>
+      </nav>
+      <nav class="jump" aria-label="Sections">
+        <a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#certifications">Certifications</a><a href="#about">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section id="projects">
+      <h2>Projects</h2>
+
+      <article class="card" id="forty-ghosts">
+        <div class="card-head">
+          <h3>40 Ghosts</h3>
+          <p class="meta"><span>Unreal Engine 5 · Blueprints, C++</span><span>Dec 2026</span></p>
+        </div>
+        <ul>
+          <li>Survive the night: eliminate 40 ghost enemies or reach a golden sanctuary inside a castle before a 3-minute timer runs out</li>
+          <li>Built gameplay systems in Blueprints (enemy AI chase via Nav Mesh, wave spawning, ranged orb attacks, proximity jumpscares, dual win/lose conditions, minimap HUD) plus a reusable C++ health component shared by player and enemies</li>
+          <li>Designed the level and atmosphere using night lighting, fog, torch-lit paths and MetaSounds audio cues (wind, footsteps, enemy whispers) to build tension</li>
+        </ul>
+        <video controls preload="metadata" playsinline poster="assets/40-ghosts/40-ghosts-title.webp" width="1794" height="896">
+          <source src="assets/40-ghosts/40-ghosts-gameplay-web.mp4" type="video/mp4">
+        </video>
+        <div class="gallery">
+          <img src="assets/40-ghosts/40-ghosts-title.webp" alt="40 Ghosts title screen" width="1794" height="896" loading="lazy">
+          <img src="assets/40-ghosts/40-ghosts-horde.webp" alt="A horde of ghosts approaching at night" width="1794" height="896" loading="lazy">
+          <img src="assets/40-ghosts/40-ghosts-ghost-close-up.webp" alt="Close-up of a ghost enemy" width="1794" height="896" loading="lazy">
+          <img src="assets/40-ghosts/40-ghosts-castle.webp" alt="The castle on the cliff" width="1794" height="896" loading="lazy">
+          <img src="assets/40-ghosts/40-ghosts-ghosts-on-hill.webp" alt="Ghosts on the hill below the castle" width="1794" height="896" loading="lazy">
+          <img src="assets/40-ghosts/40-ghosts-sanctuary.webp" alt="The golden sanctuary inside the castle" width="1794" height="896" loading="lazy">
+        </div>
+        <div class="actions">
+          <a class="btn" href="https://github.com/GG20112004/40-ghosts" target="_blank" rel="noopener">View code</a>
+        </div>
+      </article>
+
+      <article class="card" id="flappy-bird">
+        <div class="card-head">
+          <h3>Flappy Bird Remake</h3>
+          <p class="meta"><span>Unity · C#</span><span>Oct 2026</span></p>
+        </div>
+        <ul>
+          <li>Built a 2D endless runner with procedural pipe spawning, collision, scoring and game-over / restart flow</li>
+          <li>Added a timed shield power-up that smashes through pipes for bonus points, randomised collectible pickups, multi-source scoring and persistent high-score saving</li>
+          <li>Designed all pixel-art assets (shield, pickups, parallax background) and polished game feel with tuned hitboxes, bird tilt, screen shake and sound effects</li>
+        </ul>
+        <video controls preload="metadata" playsinline poster="assets/flappy-bird/flappy-bird-shield.webp" width="2224" height="1200">
+          <source src="assets/flappy-bird/flappy-bird-gameplay.mp4" type="video/mp4">
+        </video>
+        <div class="gallery">
+          <img src="assets/flappy-bird/flappy-bird-shield.webp" alt="Bird with the golden shield power-up" width="2224" height="1200" loading="lazy">
+          <img src="assets/flappy-bird/flappy-bird-pickup.webp" alt="Collecting a pickup between pipes" width="2224" height="1200" loading="lazy">
+          <img src="assets/flappy-bird/flappy-bird-game-over.webp" alt="Game over screen with score" width="2224" height="1200" loading="lazy">
+        </div>
+        <div class="actions">
+          <a class="btn primary" href="play/flappy-bird/" target="_blank" rel="noopener">Play in browser</a>
+          <a class="btn" href="https://github.com/GG20112004/flappy-bird-remake" target="_blank" rel="noopener">View code</a>
+        </div>
+      </article>
+
+      <article class="card" id="roadwatch">
+        <div class="card-head">
+          <h3>RoadWatch: AI Anomaly Detection</h3>
+          <p class="meta"><span>Python · YOLOv8 · ByteTrack · PyTorch · Streamlit</span><span>Oct 2026</span></p>
+        </div>
+        <ul>
+          <li>Built an AI system that uses YOLOv8 detection and ByteTrack tracking to watch street camera video and flag fights, accidents, falls, wrong-way vehicles and other anomalies</li>
+          <li>Fine-tuned a video-analysis model (R(2+1)D-18) for fight and accident detection, reaching 0.93 F1 on fight detection on held-out test video</li>
+          <li>Built a live dashboard with login, alert history and tamper-evident evidence logging</li>
+        </ul>
+        <video controls preload="metadata" playsinline poster="assets/roadwatch/roadwatch-accident.webp" width="1800" height="950">
+          <source src="assets/roadwatch/roadwatch-demo.mp4" type="video/mp4">
+        </video>
+        <div class="gallery">
+          <img src="assets/roadwatch/roadwatch-accident.webp" alt="RoadWatch flagging an accident" width="1800" height="950" loading="lazy">
+          <img src="assets/roadwatch/roadwatch-fight.webp" alt="RoadWatch flagging a fight" width="1800" height="950" loading="lazy">
+          <img src="assets/roadwatch/roadwatch-fall.webp" alt="RoadWatch flagging a fall" width="1800" height="950" loading="lazy">
+          <img src="assets/roadwatch/roadwatch-crowd-surge.webp" alt="RoadWatch flagging a crowd surge" width="1800" height="950" loading="lazy">
+          <img src="assets/roadwatch/roadwatch-restricted-zone.webp" alt="RoadWatch flagging restricted-zone entry" width="1800" height="950" loading="lazy">
+          <img src="assets/roadwatch/roadwatch-experimental.webp" alt="RoadWatch experimental detector view" width="1800" height="950" loading="lazy">
+        </div>
+        <div class="actions">
+          <!-- The RoadWatch-final repo is private, so this button is hidden. Make the repo public, then delete the word "hidden" below. -->
+          <a class="btn" href="https://github.com/GG20112004/RoadWatch-final" target="_blank" rel="noopener" hidden>View code</a>
+        </div>
+      </article>
+
+      <article class="card" id="sword">
+        <div class="card-head">
+          <h3>Stylised Sword</h3>
+          <p class="meta"><span>Blender</span><span>Sep 2026</span></p>
+        </div>
+        <ul>
+          <li>Modeled a stylised sword in Blender</li>
+          <li>Built node-based materials in the Shader Editor, applying image textures to each part, then lit and rendered the final asset</li>
+        </ul>
+        <video controls preload="metadata" playsinline poster="assets/sword/sword-main.webp" width="1300" height="730">
+          <source src="assets/sword/sword-showcase.mp4" type="video/mp4">
+        </video>
+        <div class="gallery g4">
+          <img src="assets/sword/sword-main.webp" alt="Final render of the stylised sword in the stone" width="860" height="1080" loading="lazy">
+          <img src="assets/sword/sword-hilt-close-up.webp" alt="Close-up of the sword hilt" width="680" height="740" loading="lazy">
+          <img src="assets/sword/sword-cave-wide.webp" alt="Wide shot of the sword in a cave" width="1300" height="730" loading="lazy">
+          <img src="assets/sword/sword-cave-close.webp" alt="Closer shot of the sword in the cave" width="1300" height="730" loading="lazy">
+        </div>
+        <div class="actions">
+          <a class="btn" href="https://github.com/GG20112004/stylised-sword" target="_blank" rel="noopener">View code</a>
+        </div>
+      </article>
+    </section>
+
+    <section id="skills">
+      <h2>Skills</h2>
+      <dl class="skills">
+        <div><dt>Languages</dt><dd>C++, C#, Python</dd></div>
+        <div><dt>Game Development</dt><dd>Unreal Engine 5 (Blueprints), Unity, Level Design, Gameplay Scripting</dd></div>
+        <div><dt>3D &amp; Art</dt><dd>Blender (modeling, texturing, lighting, rendering), Pixel Art</dd></div>
+        <div><dt>AI / ML</dt><dd>YOLOv8, ByteTrack, PyTorch, Streamlit</dd></div>
+        <div><dt>Tools</dt><dd>Git/GitHub, VS Code</dd></div>
+      </dl>
+    </section>
+
+    <section id="certifications">
+      <h2>Certifications</h2>
+      <ul class="plain">
+        <li><strong>Hands-On Augmented Reality</strong> — Infosys Springboard <span class="muted">(Dec 2026)</span></li>
+        <li><strong>Deep Learning for Developers</strong> — Infosys Springboard <span class="muted">(Apr 2026)</span></li>
+        <li><strong>Computer Vision Onramp</strong> — MathWorks <span class="muted">(Dec 2025)</span></li>
+      </ul>
+    </section>
+
+    <section id="about">
+      <h2>About</h2>
+      <p>B.E. Artificial Intelligence &amp; Machine Learning, BMS Institute of Technology and Management.</p>
+      <ul class="plain">
+        <li>Head Designer – Ekstacy (BMSIT fashion team), 2025–2026</li>
+        <li>Marketing Head – AR/VR Hub (events + 3D modelling), 2024–2026</li>
+        <li>Bharatanatyam dancer 2007–2020</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <p>© 2026 Shree Gowri RK</p>
+  </footer>
+
+  <dialog id="lightbox" aria-label="Screenshot viewer">
+    <button class="lb-close" type="button" aria-label="Close">×</button>
+    <img alt="">
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>
