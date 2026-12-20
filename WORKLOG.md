@@ -28,6 +28,18 @@
 3. **Optional: add the course's real name and creator to `stylised-sword/CREDITS.md`.** The download files don't name them, so I described the course by its download packs. Your report PDF may have it.
 4. **Optional:** delete `C:\Users\Shree Gowri\Documents\PortfolioBuild` (about 2 GB of working copies; everything is on GitHub).
 
+**Round 3: 40 Ghosts playable build. Packaged OK, but NOT released (zip too big):**
+- The Windows Shipping package built successfully, in `C:\Users\Shree Gowri\Documents\PortfolioBuild\40GhostsBuild\Windows` (start it with `ElectricDreamsSample.exe`).
+- `40-Ghosts-Windows.zip` is **3.79 GB**, over your 2 GB limit. Following your rule, I created no GitHub Release and added no download button.
+- The size is almost all one already-compressed file (the 3.7 GB game content pack), so zipping can't shrink it.
+- Your Config files and .uproject are unchanged (checked with fingerprints before and after).
+- **To do (optional):** share the zip some other way, such as Google Drive or OneDrive. Note: if you post it, it contains cooked Epic/Megascans/Fab content inside a packaged game, which those licenses normally allow (unlike raw files). Or delete it to free disk space (see below).
+- **Disk space:** C: is now 95% full (55 GB free). Safe to delete if you don't need them:
+  - `PortfolioBuild\40-Ghosts-Windows.zip` (3.8 GB)
+  - `PortfolioBuild\40GhostsBuild` (3.7 GB)
+  - `PortfolioBuild\fbsrc` (2 GB, the Unity copy)
+  - In your Unreal project, `Saved\StagedBuilds` (3.7 GB) and `Saved\Cooked` (0.6 GB). Both are packaging leftovers that Unreal rebuilds when needed.
+
 ---
 
 # Work log (21 Dec 2026)
@@ -128,3 +140,31 @@ Left out, and why:
 - Logged out, all return 200: 40-ghosts, flappy-bird-remake, RoadWatch-final, stylised-sword, the game page and its .wasm/.data, the sword render, and all three CREDITS.md files.
 - The RoadWatch-final README on GitHub is byte-identical to `README_roadwatch accurate.md`.
 - Mobile (375px): no horizontal scroll, all 5 buttons visible, all 4 videos load.
+
+
+---
+
+# Round 3: 40 Ghosts Windows build (21 Dec 2026)
+
+- **Setup:** UE 5.8 (launcher install) and Visual Studio 2022 with C++ tools were already installed.
+  - C: had 73 GB free, too little to copy the 62 GB project (Content + DerivedDataCache) and still cook. So I packaged the original project in place, with every option passed on the command line.
+  - Fingerprinted `ElectricDreamsEnv.uproject` and all `Config/*.ini` before packaging.
+- **Attempt 1:** the shell couldn't find `RunUAT.bat` (a working-folder issue), so nothing ran.
+- **Attempt 2:** failed at the C++ build in about 1 second.
+  - Cause: `ElectricDreamsSample.Target.cs` uses older warning settings, which UE 5.8's installed engine rejects for a game target that shares the engine's build environment.
+  - The usual fix is editing that file, which would change your project settings, so I didn't.
+- **Attempt 3 (worked):** same command plus `-ubtargs=-OverrideBuildEnvironment`, Unreal's command-line switch for that exact case. No project file was changed.
+  - Command: `RunUAT BuildCookRun -project=...ElectricDreamsEnv.uproject -noP4 -platform=Win64 -clientconfig=Shipping -build -cook -map=/Game/HoldTheCastle/Maps/L_Title+/Game/CastleAssets/CastleEnvironment -stage -pak -compressed -archive -archivedirectory=...\40GhostsBuild -unattended -utf8output -nodebuginfo -ubtargs=-OverrideBuildEnvironment`
+  - Result: BUILD SUCCESSFUL in 6 min 37 s. Cooked 1,637 packages with exit code 0. There were "dependency does not exist" display notes for some unused Megascans/PivotPainter textures, but no errors.
+  - Maps: `L_Title` (the GameDefaultMap) and `CastleAssets/CastleEnvironment` (the level the title screen opens, per your project WORK_LOG).
+- **Settings check after packaging:** all fingerprints match, so no settings changed.
+- **Generated files in the project folder:** packaging wrote its normal outputs there. These are not settings:
+  - `Binaries/Win64/ElectricDreamsSample-Win64-Shipping.*`
+  - `Saved/Cooked` (595 MB)
+  - `Saved/StagedBuilds` (3.7 GB)
+  - `Intermediate/` build files
+- **Output:** `PortfolioBuild\40GhostsBuild\Windows` (3.7 GB), with `ElectricDreamsSample.exe` inside.
+- **Zip:** `PortfolioBuild\40-Ghosts-Windows.zip`, made with maximum compression, is 3,785,172,471 bytes (3.79 GB).
+  - That's over 2 GB, so per your instruction: **no Release, no upload, no button**. The site is unchanged.
+  - Almost all the size is `ElectricDreamsEnv-Windows.ucas` (3.71 GB), which is already compressed.
+- **Not done:** I didn't launch the packaged game. Your README mentions GPU crashes, it would open full-screen on an unattended PC, and with no release it wasn't needed.
